@@ -1,0 +1,16 @@
+:root {
+  --cor-fundo: #120a1f;
+  --cor-superficie: #1d1230;
+  --cor-borda: #3a2a57;
+  --cor-texto: #f4eefc;
+  --cor-texto-suave: #b9a8d6;
+  --cor-magenta: #ff3ea5;
+  --cor-ciano: #2de2e6;
+  --cor-amarelo: #ffe14d;
+  --cor-verde: #5cf29b;
+  --cor-vermelho: #ff6b6b;
+  --raio: 10px;
+  --espaco: 8px;
+  --fonte-display: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  --fonte-mono: ui-monospace, "JetBrains Mono", "Fira Code", Menlo, monospace;
+}
