@@ -11,6 +11,7 @@
   --cor-vermelho: #ff6b6b;
   --raio: 10px;
   --espaco: 8px;
-  --fonte-display: "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
-  --fonte-mono: ui-monospace, "JetBrains Mono", "Fira Code", Menlo, monospace;
+  --fonte-display: var(--fonte-display-carregada), "Arial Narrow", sans-serif;
+  --fonte-texto: var(--fonte-texto-carregada), system-ui, sans-serif;
+  --fonte-mono: var(--fonte-mono-carregada), ui-monospace, monospace;
 }

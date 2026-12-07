@@ -7,6 +7,7 @@ import { LinhaDoTempo } from '@/components/LinhaDoTempo';
 import { ListaFestas } from '@/components/ListaFestas';
 import { PainelPasso } from '@/components/PainelPasso';
 import { Resultado } from '@/components/Resultado';
+import { IconeRecarregar } from '@/components/Icones';
 import { TabelaM } from '@/components/TabelaM';
 import { FESTAS_EXEMPLO, LIMITE_FESTAS, type Festa } from '@/lib/festas';
 import { gerarPassos } from '@/lib/passos';
@@ -33,7 +34,6 @@ export default function Pagina() {
   return (
     <main className={estilos.pagina}>
       <header className={estilos.cabecalho}>
-        <p className={estilos.etiqueta}>Programação dinâmica · Weighted Interval Scheduling</p>
         <h1 className={estilos.titulo}>Rolê Ótimo</h1>
         <p className={estilos.subtitulo}>
           Muitas festas, uma noite só. Cada festa tem horário de início, de fim e um valor. O algoritmo escolhe as que não
@@ -43,11 +43,15 @@ export default function Pagina() {
 
       <section className={estilos.secao} aria-labelledby="titulo-festas">
         <div className={estilos.secaoTopo}>
-          <h2 id="titulo-festas">
-            <span className={estilos.numeroSecao}>01</span> As festas da noite
-          </h2>
-          <button type="button" className={estilos.botaoSecundario} onClick={() => mudarFestas([...FESTAS_EXEMPLO])}>
-            Restaurar exemplo
+          <h2 id="titulo-festas">As festas da noite</h2>
+          <button
+            type="button"
+            className={`botao-icone ${estilos.restaurar}`}
+            onClick={() => mudarFestas([...FESTAS_EXEMPLO])}
+            aria-label="Restaurar exemplo"
+            title="Restaurar exemplo"
+          >
+            <IconeRecarregar />
           </button>
         </div>
         <ListaFestas festas={festas} aoRemover={(id) => mudarFestas(festas.filter((f) => f.id !== id))} />
@@ -60,9 +64,7 @@ export default function Pagina() {
 
       <section className={estilos.secao} aria-labelledby="titulo-execucao">
         <div className={estilos.secaoTopo}>
-          <h2 id="titulo-execucao">
-            <span className={estilos.numeroSecao}>02</span> O algoritmo, passo a passo
-          </h2>
+          <h2 id="titulo-execucao">O algoritmo, passo a passo</h2>
         </div>
         {passo ? (
           <>

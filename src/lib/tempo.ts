@@ -10,14 +10,9 @@ export function horarioParaMinutos(texto: string): number | null {
   return minutos < MEIO_DIA ? minutos + MINUTOS_DIA : minutos;
 }
 
-export function minutosParaCampo(minutos: number): string {
+export function formatarHorario(minutos: number): string {
   const noDia = minutos % MINUTOS_DIA;
   const h = Math.floor(noDia / 60);
   const min = noDia % 60;
   return `${String(h).padStart(2, '0')}:${String(min).padStart(2, '0')}`;
-}
-
-export function formatarHorario(minutos: number): string {
-  const texto = minutosParaCampo(minutos);
-  return minutos >= MINUTOS_DIA ? `${texto} (+1)` : texto;
 }

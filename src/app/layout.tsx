@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import './tokens.css';
 import './globals.css';
+import { fonteDisplay, fonteMono, fonteTexto } from './fontes';
 
 export const metadata: Metadata = {
   title: 'Rolê Ótimo | Weighted Interval Scheduling',
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function LayoutRaiz({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className={`${fonteDisplay.variable} ${fonteTexto.variable} ${fonteMono.variable}`}>
       <body>{children}</body>
     </html>
   );

@@ -9,11 +9,11 @@ A página mostra a execução passo a passo:
 1. **Entrada**: as festas na ordem em que foram cadastradas.
 2. **Ordenação** pelo horário de fim.
 3. **Cálculo de p(j)**: a última festa que termina antes da festa j começar (busca binária).
-4. **Tabela M**: `M[j] = max(v_j + M[p(j)], M[j-1])`, com as duas células consultadas destacadas e a comparação "ir" contra "pular".
+4. **Tabela OPT**: `OPT(j) = max(v(j) + OPT(p(j)), OPT(j-1))`, com a conta completa de cada lado, as duas células consultadas destacadas e o lado que vence.
 5. **Reconstrução**: volta de j = n até 1 marcando as festas que entram no rolê.
 6. **Resultado**: o roteiro da noite e o valor total.
 
-Dá para adicionar e remover festas (até 20) e restaurar o exemplo original. A noite vai do meio-dia até 11:59 do dia seguinte: horários antes do meio-dia contam como madrugada. Duas festas são compatíveis quando uma termina no mesmo minuto ou antes de a outra começar.
+Dá para adicionar (ícone +) e remover (lixeira) festas, até 20, e restaurar o exemplo original (ícone de recarregar). A noite vai do meio-dia até 11:59 do dia seguinte: horários antes do meio-dia contam como madrugada. Duas festas são compatíveis quando uma termina no mesmo minuto ou antes de a outra começar.
 
 ## Como rodar
 

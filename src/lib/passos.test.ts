@@ -22,9 +22,9 @@ describe('gerarPassos', () => {
 
   it('cada passo de M mostra a comparacao da recorrencia', () => {
     const passosM = gerarPassos(classico).filter((p) => p.tipo === 'm');
-    expect(passosM[2].comparacao).toEqual({ incluir: 6, pular: 4, vencedor: 'incluir' });
-    expect(passosM[5].comparacao).toEqual({ incluir: 7, pular: 8, vencedor: 'pular' });
-    expect(passosM[2].explicacao).toContain('M[3] = 6');
+    expect(passosM[2].comparacao).toEqual({ incluir: 6, pular: 4, vencedor: 'incluir', valor: 4, pj: 1, optPj: 2 });
+    expect(passosM[5].comparacao).toEqual({ incluir: 7, pular: 8, vencedor: 'pular', valor: 1, pj: 3, optPj: 6 });
+    expect(passosM[2].explicacao).toContain('OPT(3) = 6');
     expect(passosM.map((p) => p.mCalculados)).toEqual([1, 2, 3, 4, 5, 6]);
   });
 

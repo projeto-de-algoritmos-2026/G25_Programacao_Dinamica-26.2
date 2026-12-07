@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatarHorario, horarioParaMinutos, minutosParaCampo } from './tempo';
+import { formatarHorario, horarioParaMinutos } from './tempo';
 
 describe('horarioParaMinutos', () => {
   it('converte horarios da tarde e da noite no mesmo dia', () => {
@@ -21,15 +21,9 @@ describe('horarioParaMinutos', () => {
 });
 
 describe('formatarHorario', () => {
-  it('mostra HH:MM e marca o dia seguinte', () => {
+  it('mostra so HH:MM, sem marcar o dia seguinte', () => {
     expect(formatarHorario(1170)).toBe('19:30');
-    expect(formatarHorario(1575)).toBe('02:15 (+1)');
-  });
-});
-
-describe('minutosParaCampo', () => {
-  it('volta ao formato do input type=time', () => {
-    expect(minutosParaCampo(1575)).toBe('02:15');
-    expect(minutosParaCampo(720)).toBe('12:00');
+    expect(formatarHorario(1575)).toBe('02:15');
+    expect(formatarHorario(720)).toBe('12:00');
   });
 });

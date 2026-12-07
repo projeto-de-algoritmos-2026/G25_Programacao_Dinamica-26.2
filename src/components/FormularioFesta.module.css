@@ -42,8 +42,11 @@
 
 .botao {
   align-self: end;
-  min-height: 44px;
-  padding: 0 18px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   background: var(--cor-magenta);
   color: var(--cor-fundo);
   border: 0;
@@ -53,7 +56,7 @@
 }
 
 .botao:hover:not(:disabled) {
-  box-shadow: 0 0 16px var(--cor-magenta);
+  filter: brightness(1.1);
 }
 
 .botao:disabled {
@@ -71,8 +74,11 @@
   .formulario {
     grid-template-columns: 1fr 1fr;
   }
-  .campo:first-child,
+  .campo:first-child {
+    grid-column: 1 / -1;
+  }
   .botao {
     grid-column: 1 / -1;
+    width: 100%;
   }
 }

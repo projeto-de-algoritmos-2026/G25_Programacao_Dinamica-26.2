@@ -20,11 +20,9 @@
 .legenda {
   margin-bottom: calc(var(--espaco) * 2);
   text-align: left;
-  font-family: system-ui, sans-serif;
+  font-family: var(--fonte-texto);
   color: var(--cor-texto-suave);
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: 0.9rem;
 }
 
 .tabela th,
@@ -52,5 +50,26 @@
 .celulaM[data-consultada] {
   color: var(--cor-fundo);
   background: var(--cor-amarelo);
-  box-shadow: 0 0 14px rgb(255 225 77 / 0.55);
+}
+
+.celulaM {
+  transition:
+    background-color 250ms ease,
+    color 250ms ease;
+}
+
+.tabela tbody tr {
+  transition: background-color 250ms ease;
+}
+
+.revelar {
+  display: inline-block;
+  animation: revelar 300ms ease-out;
+}
+
+@keyframes revelar {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
 }

@@ -91,7 +91,7 @@ Mini-ADRs:
 
 Tela unica, de cima para baixo:
 1. Cabecalho: titulo "Role Otimo", uma linha explicando o problema.
-2. Festas: tabela editavel + formulario de adicionar + "Restaurar exemplo".
+2. Festas: tabela editavel + formulario de adicionar (botao com icone +) + icone de recarregar para restaurar o exemplo. Acoes usam icones com aria-label e title.
 3. Execucao: controles (Reiniciar, Voltar, Avancar, Ir para o fim, contador "Passo x de y"), painel com a explicacao do passo, linha do tempo e tabela M lado a lado (empilhados no celular).
 4. Resultado: festas escolhidas e valor total (visivel no passo final).
 

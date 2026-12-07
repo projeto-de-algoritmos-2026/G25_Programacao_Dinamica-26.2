@@ -6,7 +6,15 @@ import { resolverWIS } from './wis';
 
 export type TipoPasso = 'inicio' | 'ordenar' | 'p' | 'm' | 'volta' | 'fim';
 
-export type Comparacao = { incluir: number; pular: number; vencedor: 'incluir' | 'pular' };
+// valor = v(j); optPj = OPT(p(j)). Guardados para a tela montar a conta completa.
+export type Comparacao = {
+  incluir: number;
+  pular: number;
+  vencedor: 'incluir' | 'pular';
+  valor: number;
+  pj: number;
+  optPj: number;
+};
 
 export type Passo = {
   tipo: TipoPasso;
@@ -28,9 +36,10 @@ export function gerarPassos(festas: readonly Festa[]): Passo[] {
   const n = ordenadas.length;
   const nome = (j: number) => `"${ordenadas[j - 1].nome}"`;
   const comparar = (j: number): Comparacao => {
-    const incluir = ordenadas[j - 1].valor + M[p[j]];
+    const valor = ordenadas[j - 1].valor;
+    const incluir = valor + M[p[j]];
     const pular = M[j - 1];
-    return { incluir, pular, vencedor: incluir >= pular ? 'incluir' : 'pular' };
+    return { incluir, pular, vencedor: incluir >= pular ? 'incluir' : 'pular', valor, pj: p[j], optPj: M[p[j]] };
   };
 
   const base: Passo = {
@@ -77,8 +86,8 @@ export function gerarPassos(festas: readonly Festa[]): Passo[] {
     const decisao = c.vencedor === 'incluir' ? 'Ir na festa vale mais' : 'Pular a festa vale mais';
     adicionar({
       tipo: 'm',
-      titulo: `Calcular M[${j}]`,
-      explicacao: `Ir em ${nome(j)}: v${j} + M[${p[j]}] = ${v} + ${M[p[j]]} = ${c.incluir}. Pular: M[${j - 1}] = ${c.pular}. ${decisao}, então M[${j}] = ${M[j]}.`,
+      titulo: `Calcular OPT(${j})`,
+      explicacao: `Ir em ${nome(j)} soma v(${j}) = ${v} com o melhor rolê até p(${j}) = ${p[j]}. Pular mantém o melhor rolê até a festa ${j - 1}. ${decisao}, então OPT(${j}) = ${M[j]}.`,
       j,
       pj: p[j],
       mCalculados: j,

@@ -38,20 +38,14 @@
 }
 
 .remover {
-  min-height: 36px;
-  padding: 0 12px;
-  background: transparent;
-  color: var(--cor-texto-suave);
-  border: 1px solid var(--cor-borda);
-  border-radius: 6px;
-  cursor: pointer;
-  font: inherit;
-  font-size: 0.85rem;
+  width: 40px;
+  height: 40px;
+  color: var(--cor-vermelho);
+  border-color: transparent;
 }
 
 .remover:hover {
-  color: var(--cor-vermelho);
-  border-color: var(--cor-vermelho);
+  background: rgb(255 107 107 / 0.12);
 }
 
 .vazio {

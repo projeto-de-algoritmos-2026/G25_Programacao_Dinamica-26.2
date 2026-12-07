@@ -5,35 +5,15 @@
   gap: var(--espaco);
 }
 
-.botao {
-  min-height: 44px;
-  padding: 0 16px;
-  background: transparent;
-  color: var(--cor-texto);
-  border: 1px solid var(--cor-borda);
-  border-radius: 6px;
-  font: inherit;
-  cursor: pointer;
-}
-
-.botao:hover:not(:disabled) {
-  border-color: var(--cor-ciano);
-}
-
-.botao:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
 .principal {
+  width: 56px;
   background: var(--cor-ciano);
   color: var(--cor-fundo);
   border-color: var(--cor-ciano);
-  font-weight: 700;
 }
 
 .principal:hover:not(:disabled) {
-  box-shadow: 0 0 16px rgb(45 226 230 / 0.6);
+  filter: brightness(1.1);
 }
 
 .contador {
@@ -58,6 +38,7 @@
 
 .progresso::-webkit-progress-value {
   background: var(--cor-ciano);
+  transition: inline-size 250ms ease;
   border-radius: 2px;
 }
 

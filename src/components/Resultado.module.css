@@ -3,7 +3,7 @@
   border: 2px solid var(--cor-verde);
   border-radius: var(--raio);
   background: rgb(92 242 155 / 0.06);
-  box-shadow: 0 0 24px rgb(92 242 155 / 0.2);
+  animation: surgir 350ms ease-out;
 }
 
 .topo {
@@ -72,5 +72,12 @@
   }
   .horario {
     grid-column: 1 / -1;
+  }
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
 }

@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import { TAMANHO_MAXIMO_NOME, validarFesta, type DadosFesta, type ErrosFesta, type Festa } from '@/lib/festas';
+import { IconeMais } from './Icones';
 import estilos from './FormularioFesta.module.css';
 
 const VAZIO: DadosFesta = { nome: '', inicio: '', fim: '', valor: '' };
@@ -54,8 +55,8 @@ export function FormularioFesta({ proximoId, aoAdicionar, bloqueado }: Props) {
       {campo('inicio', 'Início', { type: 'time' })}
       {campo('fim', 'Fim', { type: 'time' })}
       {campo('valor', 'Valor (1 a 100)', { type: 'number', min: 1, max: 100, step: 1, inputMode: 'numeric' })}
-      <button type="submit" className={estilos.botao} disabled={bloqueado}>
-        Adicionar festa
+      <button type="submit" className={estilos.botao} disabled={bloqueado} aria-label="Adicionar festa" title="Adicionar festa">
+        <IconeMais tamanho={24} />
       </button>
       {bloqueado && <p className={estilos.aviso}>Limite de festas atingido. Remova uma para adicionar outra.</p>}
     </form>

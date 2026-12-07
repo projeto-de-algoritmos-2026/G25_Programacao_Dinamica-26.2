@@ -1,6 +1,6 @@
 import type { Festa } from '@/lib/festas';
 import { ROTULO_SITUACAO, situacaoFesta, type Passo } from '@/lib/passos';
-import { minutosParaCampo } from '@/lib/tempo';
+import { formatarHorario } from '@/lib/tempo';
 import estilos from './LinhaDoTempo.module.css';
 
 type Props = {
@@ -19,14 +19,14 @@ export function LinhaDoTempo({ festas, passo }: Props) {
 
   return (
     <figure className={estilos.figura}>
-      <figcaption className={estilos.legenda}>
+      <figcaption className="somente-leitor">
         {passo.ordenada ? 'Festas ordenadas pelo horário de fim' : 'Festas na ordem em que foram cadastradas'}
       </figcaption>
       <div className={estilos.grade}>
         <div className={estilos.regua} aria-hidden="true">
           {marcas.map((t) => (
             <span key={t} style={{ left: posicao(t) }}>
-              {minutosParaCampo(t).slice(0, 2)}h
+              {formatarHorario(t).slice(0, 2)}h
             </span>
           ))}
         </div>
@@ -49,7 +49,7 @@ export function LinhaDoTempo({ festas, passo }: Props) {
                     data-situacao={situacao ?? undefined}
                     style={{ left: posicao(festa.inicio), width: `calc(${posicao(festa.fim)} - ${posicao(festa.inicio)})` }}
                   >
-                    <span className={estilos.valor}>v={festa.valor}</span>
+                    <span className={estilos.valor}>{festa.valor}</span>
                     {situacao && <span className={estilos.selo}>{ROTULO_SITUACAO[situacao]}</span>}
                   </span>
                 </span>

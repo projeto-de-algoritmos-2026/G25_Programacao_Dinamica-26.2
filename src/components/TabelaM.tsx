@@ -13,12 +13,12 @@ export function TabelaM({ ordenadas, p, M, passo }: Props) {
   if (!passo.ordenada) {
     return (
       <div className={estilos.caixa}>
-        <p className={estilos.espera}>A tabela M aparece depois que as festas forem ordenadas pelo fim.</p>
+        <p className={estilos.espera}>A tabela OPT aparece depois que as festas forem ordenadas pelo fim.</p>
       </div>
     );
   }
 
-  // No passo de M[j], destacamos as duas celulas que a recorrencia consulta.
+  // No passo de OPT(j), destacamos as duas celulas que a recorrencia consulta.
   const consultadas = new Set<number>();
   if (passo.comparacao && passo.j !== null) {
     consultadas.add(p[passo.j]);
@@ -30,13 +30,13 @@ export function TabelaM({ ordenadas, p, M, passo }: Props) {
   return (
     <div className={estilos.caixa}>
       <table className={estilos.tabela}>
-        <caption className={estilos.legenda}>Tabela M: melhor valor usando só as festas 1 a j</caption>
+        <caption className={estilos.legenda}>OPT(j): melhor valor usando só as festas 1 a j</caption>
         <thead>
           <tr>
             <th scope="col">j</th>
             <th scope="col">v<sub>j</sub></th>
             <th scope="col">p(j)</th>
-            <th scope="col">M[j]</th>
+            <th scope="col">OPT(j)</th>
           </tr>
         </thead>
         <tbody>
@@ -49,9 +49,13 @@ export function TabelaM({ ordenadas, p, M, passo }: Props) {
               <tr key={j} data-foco={foco || undefined}>
                 <th scope="row">{j}</th>
                 <td>{j === 0 ? '' : ordenadas[j - 1].valor}</td>
-                <td>{j === 0 ? '' : temP ? p[j] : '?'}</td>
+                <td><span key={temP ? 'valor' : 'vazio'} className={temP && j > 0 ? estilos.revelar : undefined}>
+                    {j === 0 ? '' : temP ? p[j] : '?'}
+                  </span></td>
                 <td className={estilos.celulaM} data-consultada={consultada || undefined}>
-                  {temM ? M[j] : '?'}
+                  <span key={temM ? 'valor' : 'vazio'} className={temM && j > 0 ? estilos.revelar : undefined}>
+                    {temM ? M[j] : '?'}
+                  </span>
                   {consultada && <span className="somente-leitor"> (consultada neste passo)</span>}
                 </td>
               </tr>
