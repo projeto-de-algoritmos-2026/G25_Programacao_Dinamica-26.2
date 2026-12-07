@@ -106,10 +106,13 @@
 }
 
 .valor {
+  min-width: 0;
+  overflow: hidden;
   white-space: nowrap;
 }
 
 .selo {
+  flex: none;
   padding: 1px 6px;
   border-radius: 4px;
   background: var(--cor-fundo);
@@ -158,5 +161,14 @@
   .linha {
     grid-template-columns: 1fr;
     margin-bottom: 6px;
+  }
+  .regua span:nth-child(even) {
+    display: none;
+  }
+  .barra[data-situacao] {
+    overflow: visible;
+  }
+  .barra[data-situacao] .valor {
+    display: none;
   }
 }

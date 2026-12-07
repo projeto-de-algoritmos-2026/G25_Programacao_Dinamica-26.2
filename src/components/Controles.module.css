@@ -1,0 +1,66 @@
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espaco);
+}
+
+.botao {
+  min-height: 44px;
+  padding: 0 16px;
+  background: transparent;
+  color: var(--cor-texto);
+  border: 1px solid var(--cor-borda);
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.botao:hover:not(:disabled) {
+  border-color: var(--cor-ciano);
+}
+
+.botao:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.principal {
+  background: var(--cor-ciano);
+  color: var(--cor-fundo);
+  border-color: var(--cor-ciano);
+  font-weight: 700;
+}
+
+.principal:hover:not(:disabled) {
+  box-shadow: 0 0 16px rgb(45 226 230 / 0.6);
+}
+
+.contador {
+  margin-left: auto;
+  font-family: var(--fonte-mono);
+  color: var(--cor-texto-suave);
+}
+
+.progresso {
+  flex-basis: 100%;
+  height: 4px;
+  appearance: none;
+  border: 0;
+  background: var(--cor-borda);
+  border-radius: 2px;
+}
+
+.progresso::-webkit-progress-bar {
+  background: var(--cor-borda);
+  border-radius: 2px;
+}
+
+.progresso::-webkit-progress-value {
+  background: var(--cor-ciano);
+  border-radius: 2px;
+}
+
+.progresso::-moz-progress-bar {
+  background: var(--cor-ciano);
+}

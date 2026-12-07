@@ -1,0 +1,101 @@
+.painel {
+  padding: calc(var(--espaco) * 2.5);
+  border: 1px solid var(--cor-magenta);
+  border-radius: var(--raio);
+  background: linear-gradient(135deg, rgb(255 62 165 / 0.1), transparent 60%), var(--cor-superficie);
+}
+
+.fase {
+  margin: 0;
+  color: var(--cor-magenta);
+  font-family: var(--fonte-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.titulo {
+  margin: 4px 0 8px;
+  font-family: var(--fonte-display);
+  font-size: 1.5rem;
+}
+
+.explicacao {
+  margin: 0;
+  max-width: 75ch;
+  font-size: 1.05rem;
+}
+
+.duelo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: calc(var(--espaco) * 1.5);
+  margin-top: calc(var(--espaco) * 2);
+}
+
+.opcao {
+  display: flex;
+  flex: 1 1 150px;
+  max-width: 240px;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 16px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  background: var(--cor-fundo);
+}
+
+.opcao[data-vence] {
+  border-color: var(--cor-verde);
+  box-shadow: 0 0 14px rgb(92 242 155 / 0.35);
+}
+
+.rotulo {
+  font-size: 0.8rem;
+  color: var(--cor-texto-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.formula {
+  font-family: var(--fonte-mono);
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+}
+
+.numero {
+  font-family: var(--fonte-mono);
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.cabeca {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vence {
+  color: var(--cor-verde);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.contra {
+  align-self: center;
+  color: var(--cor-texto-suave);
+  font-family: var(--fonte-mono);
+}
+
+@media (max-width: 560px) {
+  .contra {
+    display: none;
+  }
+  .opcao {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 10px 12px;
+  }
+}

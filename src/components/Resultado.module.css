@@ -1,0 +1,76 @@
+.resultado {
+  padding: calc(var(--espaco) * 3);
+  border: 2px solid var(--cor-verde);
+  border-radius: var(--raio);
+  background: rgb(92 242 155 / 0.06);
+  box-shadow: 0 0 24px rgb(92 242 155 / 0.2);
+}
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--espaco);
+}
+
+.topo h2 {
+  margin: 0;
+  font-family: var(--fonte-display);
+  font-size: 2rem;
+  text-transform: uppercase;
+  color: var(--cor-verde);
+}
+
+.total {
+  margin: 0;
+  color: var(--cor-texto-suave);
+  font-family: var(--fonte-mono);
+}
+
+.total strong {
+  font-size: 2.5rem;
+  color: var(--cor-amarelo);
+  margin-left: 6px;
+}
+
+.roteiro {
+  list-style: none;
+  margin: calc(var(--espaco) * 2) 0 0;
+  padding: 0;
+}
+
+.roteiro li {
+  display: grid;
+  grid-template-columns: 250px 1fr auto;
+  gap: var(--espaco);
+  padding: 10px 0;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.horario,
+.valor {
+  font-family: var(--fonte-mono);
+}
+
+.horario {
+  color: var(--cor-ciano);
+}
+
+.nome {
+  font-weight: 600;
+}
+
+.valor {
+  color: var(--cor-amarelo);
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .roteiro li {
+    grid-template-columns: 1fr auto;
+  }
+  .horario {
+    grid-column: 1 / -1;
+  }
+}

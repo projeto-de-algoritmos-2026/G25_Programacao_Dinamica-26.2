@@ -1,9 +1,12 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
+import { Controles } from '@/components/Controles';
 import { FormularioFesta } from '@/components/FormularioFesta';
 import { LinhaDoTempo } from '@/components/LinhaDoTempo';
 import { ListaFestas } from '@/components/ListaFestas';
+import { PainelPasso } from '@/components/PainelPasso';
+import { Resultado } from '@/components/Resultado';
 import { TabelaM } from '@/components/TabelaM';
 import { FESTAS_EXEMPLO, LIMITE_FESTAS, type Festa } from '@/lib/festas';
 import { gerarPassos } from '@/lib/passos';
@@ -62,10 +65,19 @@ export default function Pagina() {
           </h2>
         </div>
         {passo ? (
-          <div className={estilos.palco}>
-            <LinhaDoTempo festas={passo.ordenada ? resolucao.ordenadas : festas} passo={passo} />
-            <TabelaM ordenadas={resolucao.ordenadas} p={resolucao.p} M={resolucao.M} passo={passo} />
-          </div>
+          <>
+            <Controles
+              indice={Math.min(indice, passos.length - 1)}
+              total={passos.length}
+              irPara={(i) => setIndice(Math.max(0, Math.min(i, passos.length - 1)))}
+            />
+            <PainelPasso passo={passo} />
+            <div className={estilos.palco}>
+              <LinhaDoTempo festas={passo.ordenada ? resolucao.ordenadas : festas} passo={passo} />
+              <TabelaM ordenadas={resolucao.ordenadas} p={resolucao.p} M={resolucao.M} passo={passo} />
+            </div>
+            {passo.tipo === 'fim' && <Resultado escolhidas={resolucao.escolhidas} total={resolucao.total} />}
+          </>
         ) : (
           <p className={estilos.vazio}>Adicione pelo menos uma festa para rodar o algoritmo.</p>
         )}
