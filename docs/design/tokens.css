@@ -9,6 +9,7 @@
   --cor-amarelo: #ffe14d;
   --cor-verde: #5cf29b;
   --cor-vermelho: #ff6b6b;
+  --cor-perigo: #ff3b47; /* lixeira; 5,2:1 sobre o fundo */
   --raio: 10px;
   --espaco: 8px;
   --fonte-display: var(--fonte-display-carregada), "Arial Narrow", sans-serif;

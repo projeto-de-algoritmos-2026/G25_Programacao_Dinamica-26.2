@@ -30,7 +30,7 @@ export function FormularioFesta({ proximoId, aoAdicionar, bloqueado }: Props) {
   }
 
   const campo = (chave: keyof DadosFesta, rotulo: string, props: Record<string, unknown>) => (
-    <div className={estilos.campo}>
+    <div className={`${estilos.campo} ${estilos[chave]}`}>
       <label htmlFor={`festa-${chave}`}>{rotulo}</label>
       <input
         id={`festa-${chave}`}

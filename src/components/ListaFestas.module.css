@@ -40,12 +40,14 @@
 .remover {
   width: 40px;
   height: 40px;
-  color: var(--cor-vermelho);
-  border-color: transparent;
+  color: var(--cor-perigo);
+  border-color: rgb(255 59 71 / 0.45);
+  background: rgb(255 59 71 / 0.1);
 }
 
 .remover:hover {
-  background: rgb(255 107 107 / 0.12);
+  border-color: var(--cor-perigo);
+  background: rgb(255 59 71 / 0.2);
 }
 
 .vazio {
