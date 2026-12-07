@@ -81,3 +81,24 @@
 .botaoSecundario:hover {
   box-shadow: 0 0 12px rgb(45 226 230 / 0.5);
 }
+
+.palco {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: calc(var(--espaco) * 2);
+  align-items: start;
+}
+
+.vazio {
+  padding: calc(var(--espaco) * 3);
+  text-align: center;
+  color: var(--cor-texto-suave);
+  border: 1px dashed var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+@media (max-width: 900px) {
+  .palco {
+    grid-template-columns: 1fr;
+  }
+}

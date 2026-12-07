@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Festa } from './festas';
-import { gerarPassos } from './passos';
+import { gerarPassos, situacaoFesta } from './passos';
 import { resolverWIS } from './wis';
 
 const f = (id: string, inicio: number, fim: number, valor: number): Festa => ({ id, nome: id, inicio, fim, valor });
@@ -40,5 +40,18 @@ describe('gerarPassos', () => {
     const passoP3 = gerarPassos(classico).filter((p) => p.tipo === 'p')[2];
     expect(passoP3).toMatchObject({ j: 3, pj: 1, pCalculados: 3 });
     expect(passoP3.explicacao).toContain('p(3) = 1');
+  });
+});
+
+describe('situacaoFesta', () => {
+  it('prioriza foco, depois p(j), depois escolhida e descartada', () => {
+    const passos = gerarPassos(classico);
+    const passoM5 = passos.filter((p) => p.tipo === 'm')[4];
+    expect(situacaoFesta(passoM5, 5)).toBe('foco');
+    expect(situacaoFesta(passoM5, 3)).toBe('pj');
+    expect(situacaoFesta(passoM5, 1)).toBeNull();
+    const ultimo = passos.at(-1)!;
+    expect(situacaoFesta(ultimo, 1)).toBe('escolhida');
+    expect(situacaoFesta(ultimo, 6)).toBe('descartada');
   });
 });

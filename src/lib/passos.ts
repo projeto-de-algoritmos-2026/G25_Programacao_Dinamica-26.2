@@ -132,3 +132,21 @@ function range(de: number, ate: number): number[] {
   for (let k = de; k <= ate; k++) r.push(k);
   return r;
 }
+
+export type Situacao = 'foco' | 'pj' | 'escolhida' | 'descartada' | null;
+
+export function situacaoFesta(passo: Passo, j: number): Situacao {
+  if (!passo.ordenada) return null;
+  if (passo.j === j) return 'foco';
+  if (passo.pj === j && passo.pj > 0) return 'pj';
+  if (passo.escolhidas.includes(j)) return 'escolhida';
+  if (passo.descartadas.includes(j)) return 'descartada';
+  return null;
+}
+
+export const ROTULO_SITUACAO: Record<Exclude<Situacao, null>, string> = {
+  foco: 'festa j',
+  pj: 'p(j)',
+  escolhida: 'vai',
+  descartada: 'fora',
+};

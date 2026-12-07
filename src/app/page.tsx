@@ -1,14 +1,29 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { FormularioFesta } from '@/components/FormularioFesta';
+import { LinhaDoTempo } from '@/components/LinhaDoTempo';
 import { ListaFestas } from '@/components/ListaFestas';
+import { TabelaM } from '@/components/TabelaM';
 import { FESTAS_EXEMPLO, LIMITE_FESTAS, type Festa } from '@/lib/festas';
+import { gerarPassos } from '@/lib/passos';
+import { resolverWIS } from '@/lib/wis';
 import estilos from './page.module.css';
 
 export default function Pagina() {
   const [festas, setFestas] = useState<Festa[]>([...FESTAS_EXEMPLO]);
+  const [indice, setIndice] = useState(0);
   const contador = useRef(0);
+
+  const resolucao = useMemo(() => resolverWIS(festas), [festas]);
+  const passos = useMemo(() => gerarPassos(festas), [festas]);
+  const passo = passos[Math.min(indice, passos.length - 1)];
+
+  // Toda mudanca na lista recomeca a execucao do passo 1.
+  const mudarFestas = (novas: Festa[]) => {
+    setFestas(novas);
+    setIndice(0);
+  };
 
   const proximoId = () => `nova-${++contador.current}`;
 
@@ -28,16 +43,32 @@ export default function Pagina() {
           <h2 id="titulo-festas">
             <span className={estilos.numeroSecao}>01</span> As festas da noite
           </h2>
-          <button type="button" className={estilos.botaoSecundario} onClick={() => setFestas([...FESTAS_EXEMPLO])}>
+          <button type="button" className={estilos.botaoSecundario} onClick={() => mudarFestas([...FESTAS_EXEMPLO])}>
             Restaurar exemplo
           </button>
         </div>
-        <ListaFestas festas={festas} aoRemover={(id) => setFestas(festas.filter((f) => f.id !== id))} />
+        <ListaFestas festas={festas} aoRemover={(id) => mudarFestas(festas.filter((f) => f.id !== id))} />
         <FormularioFesta
           proximoId={proximoId}
-          aoAdicionar={(festa) => setFestas([...festas, festa])}
+          aoAdicionar={(festa) => mudarFestas([...festas, festa])}
           bloqueado={festas.length >= LIMITE_FESTAS}
         />
+      </section>
+
+      <section className={estilos.secao} aria-labelledby="titulo-execucao">
+        <div className={estilos.secaoTopo}>
+          <h2 id="titulo-execucao">
+            <span className={estilos.numeroSecao}>02</span> O algoritmo, passo a passo
+          </h2>
+        </div>
+        {passo ? (
+          <div className={estilos.palco}>
+            <LinhaDoTempo festas={passo.ordenada ? resolucao.ordenadas : festas} passo={passo} />
+            <TabelaM ordenadas={resolucao.ordenadas} p={resolucao.p} M={resolucao.M} passo={passo} />
+          </div>
+        ) : (
+          <p className={estilos.vazio}>Adicione pelo menos uma festa para rodar o algoritmo.</p>
+        )}
       </section>
     </main>
   );

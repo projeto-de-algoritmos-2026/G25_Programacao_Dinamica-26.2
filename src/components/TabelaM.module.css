@@ -1,0 +1,56 @@
+.caixa {
+  padding: calc(var(--espaco) * 2);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.espera {
+  margin: 0;
+  color: var(--cor-texto-suave);
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--fonte-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.legenda {
+  margin-bottom: calc(var(--espaco) * 2);
+  text-align: left;
+  font-family: system-ui, sans-serif;
+  color: var(--cor-texto-suave);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.tabela th,
+.tabela td {
+  padding: 6px 10px;
+  text-align: center;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.tabela thead th {
+  color: var(--cor-texto-suave);
+  font-weight: 600;
+}
+
+.tabela tbody tr[data-foco] {
+  background: rgb(45 226 230 / 0.12);
+  outline: 1px solid var(--cor-ciano);
+}
+
+.celulaM {
+  font-weight: 700;
+  color: var(--cor-texto);
+}
+
+.celulaM[data-consultada] {
+  color: var(--cor-fundo);
+  background: var(--cor-amarelo);
+  box-shadow: 0 0 14px rgb(255 225 77 / 0.55);
+}
