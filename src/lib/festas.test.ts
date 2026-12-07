@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FESTAS_EXEMPLO, LIMITE_FESTAS, validarFesta } from './festas';
+import { FESTAS_EXEMPLO, LIMITE_FESTAS, VALOR_MAXIMO, VALOR_MINIMO, validarFesta } from './festas';
 
 describe('FESTAS_EXEMPLO', () => {
   it('tem 8 festas validas com ids unicos', () => {
@@ -39,11 +39,13 @@ describe('validarFesta', () => {
     expect(!r.ok && r.erros.fim).toBeTruthy();
   });
 
-  it('recusa nome longo e valor nao inteiro ou acima de 100', () => {
+  it('recusa nome longo e valor nao inteiro ou fora de 1 a 20', () => {
     const longo = validarFesta({ ...base, nome: 'x'.repeat(41) }, 'n5');
     expect(!longo.ok && longo.erros.nome).toBeTruthy();
     expect(validarFesta({ ...base, valor: '2.5' }, 'n6').ok).toBe(false);
-    expect(validarFesta({ ...base, valor: '101' }, 'n7').ok).toBe(false);
+    expect(validarFesta({ ...base, valor: '21' }, 'n7').ok).toBe(false);
+    expect(validarFesta({ ...base, valor: '20' }, 'n8').ok).toBe(true);
+    expect([VALOR_MINIMO, VALOR_MAXIMO]).toEqual([1, 20]);
   });
 
   it('expoe o limite de festas', () => {

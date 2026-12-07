@@ -24,7 +24,7 @@ Funcionalidade: RF02 adicionar festa
     Quando clico em "Adicionar festa"
     Entao a festa aparece na lista e a execucao volta ao passo 1
   Cenario: festa invalida
-    Dado o nome vazio ou valor menor que 1
+    Dado o nome vazio ou o horario faltando
     Quando clico em "Adicionar festa"
     Entao vejo uma mensagem de erro junto ao campo e nada e adicionado
 
@@ -42,6 +42,7 @@ Funcionalidade: RF07 resultado
 ```
 
 Regras do dominio:
+- Valor inteiro de 1 a 20, escolhido em uma barra deslizante.
 - Horarios em minutos. A noite vai de 12:00 ate 11:59 do dia seguinte: horario antes do meio-dia conta como madrugada (+24h). Fim precisa ser depois do inicio.
 - Duas festas sao compativeis quando fim_i <= inicio_j (pode sair de uma e entrar na outra no mesmo minuto).
 - Ordenacao por fim; empate por inicio, depois por nome.

@@ -54,6 +54,69 @@
   border-color: var(--cor-vermelho);
 }
 
+/* Barra deslizante do valor (1 a 20): trilho preenchido em amarelo ate o polegar */
+.deslizador {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+}
+
+.campo .deslizador input {
+  flex: 1;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  appearance: none;
+  background: linear-gradient(to right, var(--cor-amarelo) var(--preenchido), var(--cor-borda) var(--preenchido));
+  cursor: pointer;
+}
+
+.campo .deslizador input:focus-visible {
+  outline: 2px solid var(--cor-ciano);
+  outline-offset: 8px;
+}
+
+.campo .deslizador input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.campo .deslizador input::-webkit-slider-thumb {
+  width: 22px;
+  height: 22px;
+  appearance: none;
+  border: 3px solid var(--cor-fundo);
+  border-radius: 50%;
+  background: var(--cor-amarelo);
+  box-shadow: 0 0 0 1px var(--cor-amarelo);
+  transition: transform 100ms ease;
+}
+
+.campo .deslizador input:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+.campo .deslizador input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--cor-fundo);
+  border-radius: 50%;
+  background: var(--cor-amarelo);
+  box-shadow: 0 0 0 1px var(--cor-amarelo);
+}
+
+.leitura {
+  min-width: 2ch;
+  color: var(--cor-amarelo);
+  font-family: var(--fonte-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
 .erro {
   color: var(--cor-vermelho);
   font-size: 0.85rem;

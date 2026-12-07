@@ -13,6 +13,8 @@ export type ErrosFesta = Partial<Record<keyof DadosFesta, string>>;
 export type ResultadoValidacao = { ok: true; festa: Festa } | { ok: false; erros: ErrosFesta };
 
 export const LIMITE_FESTAS = 20;
+export const VALOR_MINIMO = 1;
+export const VALOR_MAXIMO = 20;
 export const TAMANHO_MAXIMO_NOME = 40;
 
 function festa(id: string, nome: string, inicio: string, fim: string, valor: number): Festa {
@@ -43,8 +45,8 @@ export function validarFesta(dados: DadosFesta, id: string): ResultadoValidacao 
   else if (inicio !== null && fim <= inicio) erros.fim = 'O fim precisa ser depois do início.';
 
   const valor = Number(dados.valor);
-  if (!/^\d+$/.test(dados.valor.trim()) || valor < 1 || valor > 100) {
-    erros.valor = 'O valor é um número inteiro de 1 a 100.';
+  if (!/^\d+$/.test(dados.valor.trim()) || valor < VALOR_MINIMO || valor > VALOR_MAXIMO) {
+    erros.valor = `O valor é um número inteiro de ${VALOR_MINIMO} a ${VALOR_MAXIMO}.`;
   }
 
   if (Object.keys(erros).length > 0) return { ok: false, erros };
