@@ -42,7 +42,7 @@ Funcionalidade: RF07 resultado
 ```
 
 Regras do dominio:
-- Horarios em minutos desde 00:00. Se fim <= inicio, a festa termina no dia seguinte (fim + 24h).
+- Horarios em minutos. A noite vai de 12:00 ate 11:59 do dia seguinte: horario antes do meio-dia conta como madrugada (+24h). Fim precisa ser depois do inicio.
 - Duas festas sao compativeis quando fim_i <= inicio_j (pode sair de uma e entrar na outra no mesmo minuto).
 - Ordenacao por fim; empate por inicio, depois por nome.
 - p(j) = maior i < j com fim_i <= inicio_j (busca binaria), 0 se nao existir.
