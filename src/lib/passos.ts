@@ -45,7 +45,7 @@ export function gerarPassos(festas: readonly Festa[]): Passo[] {
   const base: Passo = {
     tipo: 'inicio',
     titulo: 'As festas da noite',
-    explicacao: `Você tem ${n} festa${n > 1 ? 's' : ''} na lista. Cada uma tem início, fim e um valor (o quanto vale a pena ir). Não dá para estar em duas ao mesmo tempo: qual combinação soma mais valor?`,
+    explicacao: `Você tem ${n} festa${n > 1 ? 's' : ''} na lista. Cada uma tem início, fim e um valor (o quanto vale a pena ir). Não dá para estar em duas ao mesmo tempo: quais festas bombam mais?`,
     ordenada: false,
     j: null,
     pj: null,
