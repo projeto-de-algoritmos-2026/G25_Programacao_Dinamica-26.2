@@ -1,0 +1,83 @@
+.pagina {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: calc(var(--espaco) * 4) calc(var(--espaco) * 2) calc(var(--espaco) * 8);
+}
+
+.cabecalho {
+  padding: calc(var(--espaco) * 4) 0 calc(var(--espaco) * 5);
+}
+
+.etiqueta {
+  margin: 0;
+  color: var(--cor-ciano);
+  font-family: var(--fonte-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+.titulo {
+  margin: 8px 0 12px;
+  font-family: var(--fonte-display);
+  font-stretch: condensed;
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  line-height: 0.9;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: var(--cor-magenta);
+  text-shadow:
+    0 0 12px rgb(255 62 165 / 0.55),
+    0 0 40px rgb(255 62 165 / 0.25);
+}
+
+.subtitulo {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--cor-texto-suave);
+  font-size: 1.1rem;
+}
+
+.secao {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--espaco) * 2);
+  margin-top: calc(var(--espaco) * 5);
+}
+
+.secaoTopo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--espaco);
+}
+
+.secaoTopo h2 {
+  margin: 0;
+  font-family: var(--fonte-display);
+  font-size: 1.6rem;
+  text-transform: uppercase;
+}
+
+.numeroSecao {
+  color: var(--cor-ciano);
+  font-family: var(--fonte-mono);
+  font-size: 1rem;
+  margin-right: 8px;
+}
+
+.botaoSecundario {
+  min-height: 40px;
+  padding: 0 14px;
+  background: transparent;
+  color: var(--cor-ciano);
+  border: 1px solid var(--cor-ciano);
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.botaoSecundario:hover {
+  box-shadow: 0 0 12px rgb(45 226 230 / 0.5);
+}
