@@ -1,5 +1,7 @@
 # G25_Programacao_Dinamica-26.2
 
+- A apresentação do projeto se encontra aqui --> [Link do Youtube](https://youtu.be/a2AW0cUNGH8)
+
 ## Rolê Ótimo
 
 Site que ensina o algoritmo **Weighted Interval Scheduling** (programação dinâmica) com um problema de universitário: muitas festas na mesma noite, cada uma com horário de início, horário de fim e um valor. Qual combinação de festas sem conflito de horário soma mais valor?
